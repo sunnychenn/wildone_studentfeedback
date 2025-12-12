@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>野灣職業體驗營：學員回饋牆</title>
+    <style>
+        :root {
+            --primary-color: #2e5c3e; /* 野灣綠 */
+            --accent-color: #e69038;  /* 溫暖橘 */
+            --bg-color: #f4f7f2;      /* 淺灰綠背景 */
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 2rem; letter-spacing: 2px; font-weight: bold; }
+        p.subtitle { margin-top: 10px; font-size: 1.1rem; opacity: 0.9; }
+
+        /* Navigation Buttons */
+        .nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn {
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 12px; /* 方圓角比較適合放兩行字 */
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 140px;
+        }
+
+        .nav-btn span.role {
+            font-size: 0.8rem;
+            font-weight: normal;
+            margin-top: 4px;
+            color: #666;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(46, 92, 62, 0.3);
+        }
+
+        .nav-btn:hover span.role, .nav-btn.active span.role {
+            color: #e0e0e0;
+        }
+
+        .nav-btn.overall {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .nav-btn.overall:hover, .nav-btn.overall.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Content Area */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex-grow: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .welcome-msg {
+            text-align: center;
+            margin-top: 80px;
+            color: #888;
+        }
+        .welcome-msg h3 { font-size: 1.5rem; margin-bottom: 10px; color: #555; }
+        .welcome-msg p { font-size: 1.1rem; }
+
+        /* Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+            border-top: 6px solid var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+            white-space: pre-wrap; /* 保留換行 */
+            position: relative;
+            z-index: 1;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            text-align: right;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+            font-size: 0.95rem;
+            color: #777;
+            font-weight: bold;
+        }
+
+        /* Quote Icon */
+        .card::before {
+            content: "“";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 5rem;
+            color: #f2f2f2;
+            font-family: serif;
+            z-index: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #e9ecef;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Animation */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 10px; gap: 8px; }
+            .nav-btn { padding: 8px 10px; font-size: 1rem; min-width: auto; flex: 1 1 45%; }
+            .nav-btn span.role { font-size: 0.75rem; }
+            h1 { font-size: 1.5rem; }
+            .content-container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>野灣職業體驗營</h1>
+    <p class="subtitle">想和講師們說的話</p>
+</header>
+
+<div class="nav-container">
+    <button class="nav-btn" onclick="filterData('庭娓')">
+        庭娓
+        <span class="role">自動相機架設體驗</span>
+    </button>
+    <button class="nav-btn" onclick="filterData('穩翔')">
+        穩翔
+        <span class="role">認識野外調查工作</span>
+    </button>
+    <button class="nav-btn" onclick="filterData('昀蓉')">
+        昀蓉
+        <span class="role">認識野生動物醫療</span>
+    </button>
+    <button class="nav-btn" onclick="filterData('阿毛')">
+        阿毛
+        <span class="role">吹箭比賽</span>
+    </button>
+    <button class="nav-btn" onclick="filterData('小天')">
+        小天
+        <span class="role">認識野生動物病理</span>
+    </button>
+    <button class="nav-btn" onclick="filterData('蕾蕾')">
+        蕾蕾
+        <span class="role">認識野生動物照養</span>
+    </button>
+    <button class="nav-btn overall" onclick="filterData('野灣團隊')">
+        野灣團隊
+        <span class="role">整體回饋</span>
+    </button>
+</div>
+
+<div class="content-container">
+    <h2 id="section-title" class="section-title"></h2>
+    
+    <div id="welcome-msg" class="welcome-msg">
+        <h3>👋 歡迎來到回饋牆</h3>
+        <p>請點選上方的按鈕，查看學員們留下的心裡話。</p>
+    </div>
+
+    <div id="card-grid" class="grid"></div>
+</div>
+
+<footer>
+    WildOne 野灣野生動物保育協會 - 職業體驗營回饋整理
+</footer>
+
+<script>
+    // 資料區：這裡收錄了所有 CSV 內的留言
+    const feedbacks = [
+        // ================= 庭娓 (自動相機) =================
+        { to: "庭娓", name: "匿名", content: "一開始覺得架自動相機就只需要搞懂他的操作 但在最後觀看結果的時候 才發現這其中有很多眉角 我們因為草沒除乾淨 造成一直空拍浪費記憶體的空間 加上地點選擇或許可以再多考慮一些 假設自動相機其實是在野外調查中很重要的一環 如果小細節沒顧慮到 後續很多工作都無法開展 謝謝研究員願意讓我們實際操作體驗 對於自動相機的使用結構及操作有更深的體驗" },
+        { to: "庭娓", name: "林冠蓁", content: "感謝秦庭娓研究員在我們這組裝不好支架和相機外殼的時候即時救援，也謝謝她分享她的實作經驗（例如安裝角度、照相機的數據設定建議），成功幫助我們這組提升安裝效率。" },
+        { to: "庭娓", name: "林依宣", content: "從在智人分享會時就對庭娓調查員印象十分深刻，雖然似乎不太擅長說話（？）但可以感受到妳對這份工作深深的熱愛，我也十分關注遊蕩犬的議題，這真的不是一份簡單的調查工作，所以我十分敬佩妳，謝謝你這幾天帶來的課程。" },
+        { to: "庭娓", name: "張雅涵", content: "可以從分享的過程中感受到對野外調查這份工作的熱愛，也讓我很羨慕這種做著自己喜歡的工作時單純的喜悅" },
+        { to: "庭娓", name: "李宥辰", content: "經過這次課程才發現自動相機的架設看似簡單，實則有很多細節需要注意，了解到了野外調查需要面對的許多不確定因素，對於野調又有更進一步的了解" },
+        { to: "庭娓", name: "陳宛營", content: "謝謝庭娓教我們假設自動照相機，雖然在假設相機的這方面還是仍有許多不足，不過也因為有了這次的經驗，下次有機會才能夠更好，也謝謝庭娓分享自己平時辛苦假設所得到的珍貴成果，讓我也一起被動物療癒。" },
+        { to: "庭娓", name: "向恩澍", content: "第一次接觸到角鋼固定的自動相機，感覺非常有趣，也了解到自動相機更多的用處及會面臨到的麻煩\n也因為後面成果分享時看到動物很多有趣的畫面，也讓我想自己去試著架架看能拍攝到什麼?\n謝謝研究員的分享" },
+        { to: "庭娓", name: "王宇廷", content: "老師靦腆害羞，但是很可愛～謝謝老師教我們架設自動相機，雖然拍到比較多的是測試相機扮演山羌的我，但還是很開心" },
+        { to: "庭娓", name: "石博宇", content: "在介紹自動相機架設時看起來有點靦腆，可是在實作的過程中看得出是在這行沉浸多年(超熟練)，給我的感覺就完全變了，看起來就像一個大師一樣。" },
+        { to: "庭娓", name: "陳宥慈", content: "謝謝庭娓研究員帶來如此豐富的課程！讓我學習到我該如何挑選地點架設野外自動相機！這個體驗超級棒的！" },
+
+        // ================= 穩翔 (野外調查) =================
+        { to: "穩翔", name: "匿名", content: "今天的無線電追蹤真的很酷很好玩 這是我想都不敢想的實操 也因為研究員的小細節 讓我們知道其實在收訊時並不是想像中的有主機發報器就可以快速找到 這些只是一些輔助工具 其中最需要的就是人力跟經驗 還要因應動物的習性去推測有可能收到訊息的時間點並配合他們 這項工作十分不容易 真心敬佩您們 並且感謝有您們的後段追蹤 讓救援工作能夠知道野放地點還有他們後續的復原情形" },
+        { to: "穩翔", name: "林冠蓁", content: "孫穩翔研究員第三天的無線電追蹤讓我留下深刻印象，他帶著我們安裝無線電器並藏了追蹤器讓我們練習操作追蹤，多虧了他清楚易懂的講解，讓我能很順利並學會相關野調技巧。" },
+        { to: "穩翔", name: "林依宣", content: "可能很多人會以為野外的無線電追蹤是一件容易的事，但我嘗試過才發現這件事根本很困難，只要方向稍微錯誤，後面計算出來的結果可能會有更大的誤差，所以我很佩服穩翔調查員在這份工作上的專業，也謝謝你在課堂上帶我們實際操作了無線電追蹤，這是一份很酷的體驗。" },
+        { to: "穩翔", name: "張雅涵", content: "感謝從忙碌的工作中特別抽出時間與我們分享有關野外調查的工具與方法，非常有趣。" },
+        { to: "穩翔", name: "李宥辰", content: "在課程之中再次認識到了野外調查的不易及危險之處，也對於這個職業有更深的了解，未來也會想要往這方面發展" },
+        { to: "穩翔", name: "陳宛營", content: "謝謝穩翔這三天帶給我們關於野外調查的知識，聽完後，內心深深感到欽佩及感動，能夠為了動物付出這麼多，半夜到深山野外，只為確認動物的行蹤，這份職業的熱忱，是非常值得我學習的，目前還在學習究竟自己能為動物付出多少，才能成為一個稱職的動物相關照護者。" },
+        { to: "穩翔", name: "向恩澍", content: "因為之前就想當野外調查員，也藉此機會更了解了野外調查員的工作內容，還接觸到了無線電追蹤這個活動，學到一項技能的感覺富有成就感，也透過詢問了解做這個工作餓不死，所以就覺得可以繼續往這方面發展了，謝謝研究員的分享" },
+        { to: "穩翔", name: "王宇廷", content: "穩翔老師介紹的調查這方面讓我倍感震驚，震驚的不只是與想像中的差距，還有這份對野生動物對自然生態的愛，著實令人敬佩" },
+        { to: "穩翔", name: "石博宇", content: "在跟我們介紹野外調查工作時會拋出一些開放性問題讓我們思考，並且運用多起案子來讓我們了解其工作對野生動物救傷的幫助。最後我也問到了這項工作的薪資空間，謝謝~" },
+        { to: "穩翔", name: "陳宥慈", content: "謝謝穩翔研究員讓我更了解到野外調查這項工作在做什麼，除了基本的野外調查、追蹤野放個體外、更多的時間是花在尋找野放的個體" },
+
+        // ================= 昀蓉 (獸醫師) =================
+        { to: "昀蓉", name: "匿名", content: "我會被吸引來這裡的很大一個原因是因為對動物安樂死的想法和一般伴侶動物不一樣 我很希望親身體驗 我被您說的一句：但這件事（執行安樂死）總要有人做。觸動 我想 您在做這些決定一定很困難 但為了他們好 您願意放手 我想 這是很多人做不到的 其實這些看似平淡又理性之下 您承受的壓力真的無法想像 謝謝您的每一次決定" },
+        { to: "昀蓉", name: "林冠蓁", content: "吳昀蓉獸醫師的課程讓我明白原來野生動物受傷需要救援的原因有很多種（不是只有家犬攻擊）、學會八字包紮、成為獸醫師我能做哪些能力養成，非常充實的一堂課。" },
+        { to: "昀蓉", name: "林依宣", content: "不知道為什麼，昀蓉醫師一直帶給我一種真誠的感覺（？）我很喜歡你講到動物時閃閃發亮的眼神，還有講到安樂死議題時感性的一面，不曉得這部分目前對你來說還是不是很大的心理負擔，我很明白那種理性上知道自己做的是對的，但感性上還是會忍不住一直回想自己是不是能做得更好的感覺，我想和你說你辛苦了，但不需要感到後悔，因為每個決定都是你當下認為最好的辦法了。但我覺得野灣能保有是否進行安樂死這個決策的能力是很好的，至少不會像現在的動物收容所一樣不能安樂死導致後續一系列的問題，但相對來說也對你們造成了不少的心理負擔，辛苦了！" },
+        { to: "昀蓉", name: "張雅涵", content: "獸醫師曾經是我的夢想職業，非常感謝昀蓉獸醫師從忙碌的工作中抽空與我們分享，讓我能一窺野動獸醫師的工作秘辛。" },
+        { to: "昀蓉", name: "李宥辰", content: "雖然醫師在訪談時說年輕時沒想這麼多，覺得工作能養活自己就足夠了，但還是很佩服醫師的決心及毅力" },
+        { to: "昀蓉", name: "陳宛營", content: "謝謝昀蓉分享自己的心路歷程，對於動物離別的這項課題，這對於我而言是一項還在學習摸索如何放寬心的課題，聽完昀蓉的分享後，也給了我新的啟發，希望在未來不幸需要再接觸這項課題時，可以派上用場。昀蓉加油！！希望你也能放寬心、少想些💪🏻" },
+        { to: "昀蓉", name: "向恩澍", content: "這次才知道原來能野放的動物少之又少，而多數的動物可能需要安樂死，在這個情況下的獸醫師既需要救治動物卻又有執行安樂死的任務，認識到野生動物醫療與常見的寵物醫師有蠻大的差異在。\n謝謝獸醫師的分享" },
+        { to: "昀蓉", name: "王宇廷", content: "啊啊啊啊啊！我看到昀蓉獸醫師的時候興奮到差點叫出來😆因為在谷米就有代陸龜過去看診:DD看過介紹影片後發現這些獸醫師除了救治動物們之外，也默默承受了很多心理壓力，愛卻不得不放手的時刻，真是心疼又崇拜" },
+        { to: "昀蓉", name: "石博宇", content: "雖然剛開始入行是以為可以準時下班的，真正進入這個團體以後因為有非常多的動物需要治療而天天加班，但是我可以看出老師在和我們分享自己的工作內容與心得時是喜歡這份工作的，也可以體會老師在幫一些重症動物評估是否要進行安樂死時的不捨與心理壓力，這真的是一件偉大的工作！" },
+        { to: "昀蓉", name: "陳宥慈", content: "謝謝昀蓉獸醫師在非常忙的狀況下，還整理了ppt 幫我們上課，也體驗到如何幫鳥類翅膀固定、還有看大體檢傷的課程" },
+
+        // ================= 阿毛 (吹箭) =================
+        { to: "阿毛", name: "匿名", content: "雖然只短短和阿毛醫師相處一小段時間 但我真的很喜歡阿毛醫師的說話 我想他成為獸醫師的經歷 會成為我激勵自己最好的例子 雖然很早就知道吹箭並不是簡單的事 但實際操作比我想像的要更難 需要確認注射的麻藥劑量 環境安全 特別是出診時需要背著一大包的醫療器具翻山越嶺 而在吹箭的過程中也要有高精準度 以免激怒熊" },
+        { to: "阿毛", name: "林冠蓁", content: "原本我的前兩隻箭都射偏到板子底部，林宇璇獸醫師提點我修正肩膀後我成功射中板上的數字，謝謝她的建議。也是因為她的分享我才知道原來不是每個部位都能隨意麻醉、需要多位夥伴分工合作才能成功麻醉野外的熊。" },
+        { to: "阿毛", name: "林依宣", content: "我很佩服阿毛醫師，個子不高卻蘊藏著充沛的力量，在紀錄片中也有看見你帥氣工作的身影，嘗試之前不覺得吹箭是一個如此困難的工作，不只肺活量要夠，瞄準的時候還要考慮箭會往下墜的部分，謝謝你的吹箭體驗課程，很有趣！" },
+        { to: "阿毛", name: "張雅涵", content: "雖然獸醫師已經不是是我的夢想職業，但是非常感謝阿毛獸醫師從忙碌的工作中抽空與我們分享在野外醫療時的過程、困難等，讓我能學習有關野動醫療珍貴的知識。" },
+        { to: "阿毛", name: "李宥辰", content: "一直知道吹箭在野生動物麻醉之中的重要性，但沒想過吹箭那麼不容易，需要考慮的點那麼多，醫師真的很厲害又專業" },
+        { to: "阿毛", name: "陳宛營", content: "謝謝阿毛讓我們實際體驗吹箭，耳聞已久的吹箭，終於能有讓我實際操作的機會，沒想到吹箭不單單只是投出麻藥，其內涵的學問也很深，若失誤更是可能造成動物喪命，謝謝阿毛讓我對於吹箭有新的瞭解，以及挑戰自我的機會，另外阿毛對於動物的熱忱也令我十分欽佩。" },
+        { to: "阿毛", name: "向恩澍", content: "其實一開始看到吹箭比賽時我還不知道這項活動與野生動物的關聯，直到活動前幾天才稍微有了解的是跟麻醉相關，不過比較多知識與操作都是透過課程了解，是難得的體驗。\n謝謝獸醫師的分享" },
+        { to: "阿毛", name: "王宇廷", content: "第一印象：好帥！通報黑熊之後的第一線人員！！用精湛的技術讓所愛之生命脫困，也是我一直以來想做的事" },
+        { to: "阿毛", name: "石博宇", content: "一開始我以為幫野生動物麻醉就只是「咻」一槍的事，但經過阿毛老師的講解才知道要麻醉一隻野生動物需要考量藥的劑量、安全的射擊部位、是否會在中槍後亂跑，最後掉的危險區域和需要有人來保護吹箭人員的安全。在體驗吹箭過程中我也真正體會到阿毛老師在影片中射台灣黑熊時是多麼厲害了！(因為我在射假熊時都射到危險的部位，脖子、頭)" },
+        { to: "阿毛", name: "陳宥慈", content: "這項課程是我完完全全沒有體驗過的！還以為吹箭是我想像中的那麼簡單，但經過阿毛獸醫師的課程後，才了解到原來要吹箭前，還有如此諸多的準備，才可以進行吹箭麻醉這項工作" },
+
+        // ================= 小天 (病理) =================
+        { to: "小天", name: "匿名", content: "我印象深刻的其實不只解剖 在一開始的默哀 這段其實很觸動我的心 小天醫生也說 他怕自己因為工作久了而麻木 我想這個舉動或許就能體現小天醫師對於生命的尊重和敬畏 也提醒我不管在什麼時候 一定要對一切生命抱持尊敬之心 希望小天醫師的工作能順利 她的小貴賓狗也可以陪他久一點" },
+        { to: "小天", name: "林冠蓁", content: "感謝陳彥涵病理獸醫師除了展示她解剖病理專業的那一面，她分享她的求學經歷帶給我啟發，她的指引對身為高三生的我真的很有幫助，聽完後我對職涯選擇也更有想法。" },
+        { to: "小天", name: "林依宣", content: "謝謝小天醫師為大家帶來精彩ㄉ病理解剖，我一直以來都對剖開動物（？）這部分比較感興趣，但平常都只能看見貓狗手術，這次看見大冠鷲的病理解剖對我來說十分新奇，當時心裡一直在無聲尖叫，病理獸醫師真的是很酷的職業，有機會以後再見(´▽｀)" },
+        { to: "小天", name: "張雅涵", content: "在解剖的過程中可以感受到小天對動物大體的尊敬與感激，如此真誠而認真對待生命的態度讓我很感動，雖然解剖的過程有點短，仍讓我從中收穫許多。" },
+        { to: "小天", name: "李宥辰", content: "因為也有解剖過蛇跟鳥，當時根本看不懂他到底發生了什麼事，但這次在醫師的解說下受益良多，很多原本一知半解的知識都搞懂了" },
+        { to: "小天", name: "陳宛營", content: "聽完小天走上病理獸醫師的心路歷程，讓我更進一步的自我省思，傾聽內心的聲音，自己真正要的是什麼，小天都能夠為了獸醫而決定放棄自己的職業，並重新準備考試，只為了能夠往心中，自己喜歡、熱愛的事物前進，身為重考生的我又有什麼理由能不努力。" },
+        { to: "小天", name: "向恩澍", content: "因為不是第一次看解剖，所以對看到解剖的畫面可能不會是最印象深刻的，可是專業的流程與器具都是第一次看到，所以又變成一次非常新鮮的體驗，同時感受到做這個職業所需的龐大知識量\n謝謝病理獸醫師的分享" },
+        { to: "小天", name: "王宇廷", content: "在那間小小的解剖室裡，我學到了大大的尊重與愛～每次聽你們稱呼已冰冷的屍體為大體老師，我內心就被溫暖的光束穿透一次。直到活動結束我最大的收穫之一----認真的尊重生命\n很大一部分來自這裡" },
+        { to: "小天", name: "石博宇", content: "除了了解到原來可以從死去的動物身體中得知致命傷、健康狀況、生存環境等等，我也從小天老師這裡學到在面對一隻已經因為意外而死亡的動物時的心理態度與尊重。" },
+        { to: "小天", name: "陳宥慈", content: "謝謝小天獸醫師再解剖大體得過程中，還非常細心的講解蛇體內的構造，本以為只有一點點的傷痕，但解剖後才知道原來不是一點點的傷害，而是多處的出血、骨折造成的影響" },
+
+        // ================= 蕾蕾 (保育員) =================
+        { to: "蕾蕾", name: "匿名", content: "小小告白一下蕾蕾保育員真的很漂亮 我好像能理解為什麼儘管蕾蕾保育員不是自然相關科系出身 但依舊可以成為保育員的原因 在講課的過程中能看到他對保育的工作的熱情跟負責 \n謝謝蕾蕾保育員帶給我們精彩的課程" },
+        { to: "蕾蕾", name: "林冠蓁", content: "透過陳萱蕾保育員的介紹讓我了解到保育員一份需要細心、耐心和創意的職業，從決定切食材的大小、如何不讓幼齡動物過度依賴人類、到評估動物是否能野放都有很多細節要注意，並非單純確保動物有吃飽的簡單照顧。她講的很生動有趣。" },
+        { to: "蕾蕾", name: "林依宣", content: "我覺得蕾蕾很勇敢，因為如果是我，大學讀了廣告就會覺得自己一輩子只能做廣告了，缺乏跳到別的行業的勇氣（尤其是這麼不一樣的職業）謝謝妳活潑有趣的分享，我很開心能從你的簡報中看見保育員的日常！" },
+        { to: "蕾蕾", name: "張雅涵", content: "從廣告業到野生動物保育，蕾蕾分享她摸索職涯的過程很令我感同身受，因為自己也即將進入決定未來方向的階段，謝謝蕾蕾分享自己的經驗，讓我的未來選擇有更多可能。" },
+        { to: "蕾蕾", name: "李宥辰", content: "重新認識了保育員這份工作，也從老師的經驗中了解到，即使不是相關專業也可以用不同的方式投入在自己喜歡及關注的議題中" },
+        { to: "蕾蕾", name: "陳宛營", content: "謝謝蕾蕾與我們分享平時照顧動物的心路歷程，讓我瞭解到照顧動物並非單單只有餵食及清潔，在餵食方面更是有許多需要注意的小細節，也謝謝蕾蕾的分享，讓我頓悟愛動物並非要將牠留在身邊才叫愛，讓我對於野放這個課題有新的啟發。" },
+        { to: "蕾蕾", name: "向恩澍", content: "雖然一開始把保育員跟調查員搞混，可是經由這次能夠好好分清楚了\n了解到了為了讓動物能夠回到野外也必須要利用不同方法訓練，而且工時也還會依需照顧的動物變動，真的也是很辛苦的一項職業。\n謝謝保育員的分享" },
+        { to: "蕾蕾", name: "王宇廷", content: "這堂課破除了我昔日堆積的迷思，曾經，我不贊成安樂死。在那時淺薄的我看來只是救不起來而放棄。我真的對之前的這個想法感到極度的羞愧......動 物 福 利 像四個鋼砲一樣撞進我的腦子，砸下了深深的痕跡。原來 愛 不是以延長生命為宗旨，而是以活的〔自在舒適〕為中心。" },
+        { to: "蕾蕾", name: "石博宇", content: "照養動物真的好辛苦！聽了蕾蕾老師的分享我發現除了要養活以外還要為了每隻動物的身體情況量身打造一份專屬於牠的套餐，而且為了要讓食物多元和讓動物不無聊(避免有刻板行為)，照養員需要出門尋找野食和想出各種新奇的食物擺放花樣讓動物在取食時增加難度。" },
+        { to: "蕾蕾", name: "陳宥慈", content: "原以為的野外採集，是到山上，沒想到這課程是在路邊摘苦諫的果實，一大群人的行動讓野灣裡需要吃這項果實的動物們有飽服了！謝謝蕾蕾的課程！順帶一提！她的藍灰色頭髮真的很帥又很漂亮！" },
+
+        // ================= 野灣團隊 (整體) =================
+        { to: "野灣團隊", name: "匿名", content: "謝謝這趟旅程辛苦的各位講師行政人員及小隊輔們 因為你們的費心規劃我們才能如此順利又快樂的學習 這趟實在是不可多得的學習機會 很感謝遇到你們 最後 如果可以的話 我希望營隊舉辦的時間可以改一下 這個時間點對高中生需要段考還有學測太過刺激啦" },
+        { to: "野灣團隊", name: "林冠蓁", content: "感謝野灣籌備這次豐富的工作坊！\n上課講解（輸入）+實作（輸出）、讓我們親自詢問從業人員的工作日常，這兩個是我認為這次工作坊cp值最高也最實用的環節\n再次感謝野灣給我機會體驗和學習救援野生動物的工作的樣貌，這對我明年大學選擇相關科系非常有幫助！！是獲益良多的三天～" },
+        { to: "野灣團隊", name: "林依宣", content: "除了講師們，也很感謝總召欣穎，香伶，還有一直照顧著我們的小隊輔玉婷和仲評，感謝野灣的大家對野生動物的付出，每次看到一些不好的消息時，想到還有野灣這個團體就會安心一點，這次的營隊讓我深入野灣，了解了這裡的故事，也更加堅定了我想往野保發展的決心，順利的話七年後見（如果我沒有被延畢啦==）" },
+        { to: "野灣團隊", name: "張雅涵", content: "謝謝大家特別撥空準備如此充實的課程，野生動物的保育、醫療都是燃燒熱情的工作，這樣的你們真的很令人佩服，謝謝你們，希望你們繼續加油。" },
+        { to: "野灣團隊", name: "李宥辰", content: "非常感謝這次有機會參加這個營隊，收穫非常多，課程非常內容很紮實，是一個非常難得及深刻的體驗，對於自己未來的方向也有進一步的想法了" },
+        { to: "野灣團隊", name: "陳宛營", content: "謝謝野灣團隊的夥伴，帶給我們三天這麼精實的課程，這三天下來，不僅僅是實務上的收穫，心靈上的想法與啟發更是獲益良多，你們對動物的熱情與愛，身為一個心中對動物一樣有熱忱的我，能夠體會你們的那份熱愛，謝謝你們，台灣的野生動物因為有你們而變得更好❤️" },
+        { to: "野灣團隊", name: "向恩澍", content: "很感謝野灣團隊願意給我這次機會! 讓我更認識了這些與野生動物息息相關的職業，體驗非常多之前未接觸過的事物，也更清楚往哪個方向前進。\n\n那個人有些小小的建議，是如果可以的話，希望活動時間可以延長，因為其實感覺在病理獸醫師的部分有非常多知識可以了解或觀看，可是由於活動時間的緣故無法完整參與過程，就會讓我覺得有一點點可惜。\n\n另外在自動相機的部分，因為我自己是覺得5個人為小組，其中的2~3人會有點沒參與感，因為之前在學校課程架設時有填寫過''自動相機樣點棲地記錄表''，不確定實際野外調查員是否會填寫，可是我認為如果有，也可以更全面的了解架設自動相機所需的考量。\n\n以上，再次謝謝野灣籌備這麼豐富且有趣的活動。" },
+        { to: "野灣團隊", name: "王宇廷", content: "活動結束後，我的大腦像是在瀑布底下修煉過一樣，以全新的角度思考、看待野生保育的內涵。\n我只能說真的很感動---對於各位老師對生命的看中與愛和我學到的一切。既然說要18歲才能當志工～那就再等我兩年吧！！一定一定要去更加了解保育生態系統的內容！！！！！！！謝謝各位老師認真準備的課堂～未來再見😁😁" },
+        { to: "野灣團隊", name: "石博宇", content: "雖然只是短短的三天兩夜，可是我也從中收穫頗豐(可以等我的心得筆記總整理 笑)，其中也找到幾個聊得來的同伴，我覺得這次的職業體驗營真的辦得非常好！\n\n只是在第二天的一段時間主要都是在看PPT(認知)，我覺得可以在那段時間融入一些有關於情意、技能的元素進去，這樣也可以更多元。\n\n最後謝謝各位野灣的老師帶著我們認識有關於野生動物的保育與救傷，讓我對這方面的領域有更多的認識。" },
+        { to: "野灣團隊", name: "陳宥慈", content: "謝謝野灣的各位帶來如此豐富的課程，三天的連假讓我過得非常充實，學習到非常多的知識！" }
+    ];
+
+    function filterData(instructor) {
+        // 更新 UI
+        const sectionTitle = document.getElementById('section-title');
+        const welcomeMsg = document.getElementById('welcome-msg');
+        const grid = document.getElementById('card-grid');
+        
+        // 隱藏歡迎畫面，顯示標題
+        welcomeMsg.style.display = 'none';
+        sectionTitle.style.display = 'block';
+        
+        let displayTitle = `學員給 ${instructor} 的回饋`;
+        if(instructor === '野灣團隊') displayTitle = '學員給 野灣團隊 的整體回饋';
+        sectionTitle.textContent = displayTitle;
+
+        // 更新按鈕狀態：檢查按鈕內文字是否包含該講師名稱
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+            // 因為現在按鈕裡有兩行字，所以用 includes 來判斷
+            if(btn.innerText.includes(instructor)) {
+                btn.classList.add('active');
+            }
+        });
+
+        // 篩選資料
+        const filtered = feedbacks.filter(item => item.to === instructor);
+        
+        // 清空並重新渲染卡片
+        grid.innerHTML = ''; 
+        filtered.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card fade-in';
+            card.style.animationDelay = `${index * 0.05}s`;
+            
+            card.innerHTML = `
+                <div class="card-text">${item.content}</div>
+                <div class="card-footer">— ${item.name}</div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // 如果是手機版，自動捲動到內容區
+        if(window.innerWidth < 600) {
+            window.scrollTo({
+                top: document.querySelector('.nav-container').offsetHeight + 50,
+                behavior: 'smooth'
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
